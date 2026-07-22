@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRaft — QR Code Generator</title>
+  <meta name="description" content="QRaft — Create beautiful, fully customizable QR codes. Free, no sign-up, 100% in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e17'/%3E%3Crect x='12' y='12' width='16' height='16' rx='5' fill='%237c5cff'/%3E%3Crect x='36' y='12' width='16' height='16' rx='8' fill='%2300d4ff'/%3E%3Crect x='12' y='36' width='16' height='16' rx='8' fill='%2300d4ff'/%3E%3Crect x='36' y='36' width='10' height='10' rx='3' fill='%237c5cff'/%3E%3Crect x='44' y='44' width='8' height='8' rx='4' fill='%23ff5c8a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#">
+      <svg class="brand-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#12162a"/>
+        <rect x="12" y="12" width="16" height="16" rx="5" fill="#7c5cff"/>
+        <rect x="36" y="12" width="16" height="16" rx="8" fill="#00d4ff"/>
+        <rect x="12" y="36" width="16" height="16" rx="8" fill="#00d4ff"/>
+        <rect x="36" y="36" width="10" height="10" rx="3" fill="#7c5cff"/>
+        <rect x="44" y="44" width="8" height="8" rx="4" fill="#ff5c8a"/>
+      </svg>
+      <span class="brand-name">QRaft</span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button id="lang-fr" class="lang-btn" type="button">FR</button>
+      <button id="lang-en" class="lang-btn" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="heroTitle">Craft QR codes<br /><span class="grad-text">that look like you.</span></h1>
+    <p class="hero-sub" data-i18n="heroSub">Colors, gradients, shapes, your logo — fully customizable, free, and 100% in your browser. Nothing is ever uploaded.</p>
+  </section>
+
+  <main class="layout">
+
+    <!-- ======================= CONTROLS ======================= -->
+    <div class="controls">
+
+      <!-- CONTENT -->
+      <section class="card">
+        <h2 class="card-title"><span class="step">1</span><span data-i18n="contentTitle">Content</span></h2>
+
+        <div class="type-grid" id="type-grid">
+          <button class="type-btn active" data-type="url" type="button">
+            <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span data-i18n="typeUrl">Link</span>
+          </button>
+          <button class="type-btn" data-type="text" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span data-i18n="typeText">Text</span>
+          </button>
+          <button class="type-btn" data-type="wifi" type="button">
+            <svg viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.5 16a6 6 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.6" fill="currentColor"/></svg>
+            <span>Wi-Fi</span>
+          </button>
+          <button class="type-btn" data-type="email" type="button">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span data-i18n="typeEmail">Email</span>
+          </button>
+          <button class="type-btn" data-type="tel" type="button">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+            <span data-i18n="typeTel">Phone</span>
+          </button>
+          <button class="type-btn" data-type="sms" type="button">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.2-.6L3 21l1.8-5.4a8 8 0 0 1-1.3-4.1A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>SMS</span>
+          </button>
+          <button class="type-btn" data-type="vcard" type="button">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="11" r="2.2" fill="currentColor"/><path d="M5 16.5c.8-1.7 2.2-2.5 3.5-2.5s2.7.8 3.5 2.5M15 9.5h4M15 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-i18n="typeVcard">Contact</span>
+          </button>
+        </div>
+
+        <!-- dynamic fields -->
+        <div class="fields" data-fields="url">
+          <label class="field"><span data-i18n="fUrl">Your link</span>
+            <input type="url" id="in-url" placeholder="https://example.com" value="https://github.com" />
+          </label>
+        </div>
+
+        <div class="fields hidden" data-fields="text">
+          <label class="field"><span data-i18n="fText">Your text</span>
+            <textarea id="in-text" rows="3" data-i18n-ph="phText" placeholder="Write anything…"></textarea>
+          </label>
+        </div>
+
+        <div class="fields hidden" data-fields="wifi">
+          <label class="field"><span data-i18n="fSsid">Network name (SSID)</span>
+            <input type="text" id="in-wifi-ssid" placeholder="MyWiFi" />
+          </label>
+          <label class="field"><span data-i18n="fPass">Password</span>
+            <input type="text" id="in-wifi-pass" placeholder="••••••••" />
+          </label>
+          <div class="field-row">
+            <label class="field"><span data-i18n="fEnc">Security</span>
+              <select id="in-wifi-enc">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass" data-i18n="fEncNone">None (open)</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="in-wifi-hidden" /><span data-i18n="fHidden">Hidden network</span></label>
+          </div>
+        </div>
+
+        <div class="fields hidden" data-fields="email">
+          <label class="field"><span data-i18n="fEmailTo">Recipient</span>
+            <input type="email" id="in-email-to" placeholder="hello@example.com" />
+          </label>
+          <label class="field"><span data-i18n="fEmailSub">Subject</span>
+            <input type="text" id="in-email-sub" data-i18n-ph="phSubject" placeholder="Subject" />
+          </label>
+          <label class="field"><span data-i18n="fEmailBody">Message</span>
+            <textarea id="in-email-body" rows="2" data-i18n-ph="phMessage" placeholder="Message…"></textarea>
+          </label>
+        </div>
+
+        <div class="fields hidden" data-fields="tel">
+          <label class="field"><span data-i18n="fTel">Phone number</span>
+            <input type="tel" id="in-tel" placeholder="+33 6 12 34 56 78" />
+          </label>
+        </div>
+
+        <div class="fields hidden" data-fields="sms">
+          <label class="field"><span data-i18n="fTel">Phone number</span>
+            <input type="tel" id="in-sms-num" placeholder="+33 6 12 34 56 78" />
+          </label>
+          <label class="field"><span data-i18n="fEmailBody">Message</span>
+            <textarea id="in-sms-msg" rows="2" data-i18n-ph="phMessage" placeholder="Message…"></textarea>
+          </label>
+        </div>
+
+        <div class="fields hidden" data-fields="vcard">
+          <div class="field-row">
+            <label class="field"><span data-i18n="fFirst">First name</span><input type="text" id="in-vc-first" placeholder="Marie" /></label>
+            <label class="field"><span data-i18n="fLast">Last name</span><input type="text" id="in-vc-last" placeholder="Curie" /></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span data-i18n="fOrg">Company</span><input type="text" id="in-vc-org" placeholder="ACME" /></label>
+            <label class="field"><span data-i18n="fTitle">Job title</span><input type="text" id="in-vc-title" data-i18n-ph="phTitle" placeholder="Designer" /></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span data-i18n="fTel">Phone number</span><input type="tel" id="in-vc-tel" placeholder="+33 6 12 34 56 78" /></label>
+            <label class="field"><span data-i18n="fEmail">Email</span><input type="email" id="in-vc-email" placeholder="marie@acme.com" /></label>
+          </div>
+          <label class="field"><span data-i18n="fWebsite">Website</span><input type="url" id="in-vc-url" placeholder="https://acme.com" /></label>
+        </div>
+      </section>
+
+      <!-- STYLE -->
+      <section class="card">
+        <h2 class="card-title"><span class="step">2</span><span data-i18n="styleTitle">Style</span></h2>
+
+        <p class="group-label" data-i18n="presets">Quick presets</p>
+        <div class="preset-row" id="preset-row"></div>
+
+        <p class="group-label" data-i18n="dotsLabel">Dots</p>
+        <div class="field-row">
+          <label class="field"><span data-i18n="shape">Shape</span>
+            <select id="dots-style">
+              <option value="square" data-i18n="shSquare">Square</option>
+              <option value="rounded" selected data-i18n="shRounded">Rounded</option>
+              <option value="dots" data-i18n="shDots">Dots</option>
+              <option value="classy" data-i18n="shClassy">Classy</option>
+              <option value="classy-rounded" data-i18n="shClassyR">Classy rounded</option>
+              <option value="extra-rounded" data-i18n="shExtraR">Extra rounded</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="colorMode">Color mode</span>
+            <select id="dots-color-mode">
+              <option value="solid" data-i18n="cmSolid">Solid</option>
+              <option value="gradient" selected data-i18n="cmGradient">Gradient</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field color-field"><span data-i18n="color1">Color 1</span><input type="color" id="dots-color1" value="#7c5cff" /></label>
+          <label class="field color-field" id="dots-color2-wrap"><span data-i18n="color2">Color 2</span><input type="color" id="dots-color2" value="#2563eb" /></label>
+        </div>
+        <div class="field-row" id="gradient-opts">
+          <label class="field"><span data-i18n="gradType">Gradient type</span>
+            <select id="dots-grad-type">
+              <option value="linear" data-i18n="gtLinear">Linear</option>
+              <option value="radial" data-i18n="gtRadial">Radial</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="gradAngle">Angle</span>
+            <div class="slider-wrap"><input type="range" id="dots-grad-rot" min="0" max="360" value="45" /><output id="out-grad-rot">45°</output></div>
+          </label>
+        </div>
+
+        <p class="group-label" data-i18n="cornersLabel">Corners</p>
+        <div class="field-row">
+          <label class="field"><span data-i18n="cornerFrame">Frame shape</span>
+            <select id="corner-sq-style">
+              <option value="" data-i18n="shAuto">Same as dots</option>
+              <option value="square" data-i18n="shSquare">Square</option>
+              <option value="rounded" data-i18n="shRounded">Rounded</option>
+              <option value="extra-rounded" selected data-i18n="shExtraR">Extra rounded</option>
+              <option value="dot" data-i18n="shCircle">Circle</option>
+            </select>
+          </label>
+          <label class="field color-field"><span data-i18n="color">Color</span><input type="color" id="corner-sq-color" value="#7c5cff" /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span data-i18n="cornerDot">Center shape</span>
+            <select id="corner-dot-style">
+              <option value="" data-i18n="shAuto">Same as dots</option>
+              <option value="square" data-i18n="shSquare">Square</option>
+              <option value="dot" selected data-i18n="shCircle">Circle</option>
+            </select>
+          </label>
+          <label class="field color-field"><span data-i18n="color">Color</span><input type="color" id="corner-dot-color" value="#2563eb" /></label>
+        </div>
+
+        <p class="group-label" data-i18n="bgLabel">Background</p>
+        <div class="field-row">
+          <label class="field color-field"><span data-i18n="color">Color</span><input type="color" id="bg-color" value="#ffffff" /></label>
+          <label class="check"><input type="checkbox" id="bg-transparent" /><span data-i18n="transparent">Transparent</span></label>
+        </div>
+
+        <p class="group-label" data-i18n="advLabel">Advanced</p>
+        <div class="field-row">
+          <label class="field"><span data-i18n="margin">Margin</span>
+            <div class="slider-wrap"><input type="range" id="qr-margin" min="0" max="15" value="8" /><output id="out-margin">8%</output></div>
+          </label>
+          <label class="field"><span data-i18n="ecLevel">Error correction</span>
+            <select id="qr-ec">
+              <option value="L">L — 7%</option>
+              <option value="M">M — 15%</option>
+              <option value="Q" selected>Q — 25%</option>
+              <option value="H">H — 30%</option>
+            </select>
+            <span class="hint-inline hidden" id="ec-hint" data-i18n="ecHint">With a logo, correction is automatically set to H (30%).</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- LOGO -->
+      <section class="card">
+        <h2 class="card-title"><span class="step">3</span><span data-i18n="logoTitle">Logo &amp; icons</span></h2>
+
+        <div class="logo-actions">
+          <label class="upload-btn" for="logo-file">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span data-i18n="uploadLogo">Upload an image</span>
+          </label>
+          <input type="file" id="logo-file" accept="image/*" hidden />
+          <button class="ghost-btn hidden" id="logo-remove" type="button" data-i18n="removeLogo">Remove logo</button>
+        </div>
+
+        <p class="group-label" data-i18n="orIcon">…or pick a simple icon</p>
+        <div class="icon-grid" id="icon-grid"></div>
+
+        <div class="field-row">
+          <label class="field color-field"><span data-i18n="iconColor">Icon color</span><input type="color" id="icon-color" value="#111111" /></label>
+          <label class="field"><span data-i18n="logoSize">Logo size</span>
+            <div class="slider-wrap"><input type="range" id="logo-size" min="15" max="40" value="30" /><output id="out-logo-size">30%</output></div>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="logo-hide-dots" checked /><span data-i18n="hideDots">Clear dots behind the logo</span></label>
+      </section>
+
+      <!-- EXPORT -->
+      <section class="card">
+        <h2 class="card-title"><span class="step">4</span><span data-i18n="exportTitle">Download</span></h2>
+        <div class="field-row">
+          <label class="field"><span data-i18n="exportSize">Image size</span>
+            <select id="export-size">
+              <option value="512">512 × 512</option>
+              <option value="1024" selected>1024 × 1024</option>
+              <option value="2048">2048 × 2048</option>
+              <option value="4096">4096 × 4096</option>
+            </select>
+          </label>
+        </div>
+        <div class="dl-row">
+          <button class="dl-btn primary" data-ext="png" type="button">PNG</button>
+          <button class="dl-btn" data-ext="svg" type="button">SVG</button>
+          <button class="dl-btn" data-ext="jpeg" type="button">JPEG</button>
+          <button class="dl-btn" data-ext="webp" type="button">WEBP</button>
+        </div>
+        <p class="hint" data-i18n="privacyNote">Everything happens in your browser — your data never leaves your device.</p>
+      </section>
+    </div>
+
+    <!-- ======================= PREVIEW ======================= -->
+    <aside class="preview-col">
+      <div class="preview-card">
+        <div class="qr-frame" id="qr-preview"></div>
+        <div class="warn-box hidden" id="warn-box"></div>
+        <p class="scan-hint" data-i18n="scanHint">Scan me to test — always try your code before printing!</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerMade">Crafted with</span> <span class="heart">♥</span> — <span data-i18n="footerFree">free &amp; open source</span>
+    · <a href="https://github.com/FrankkDarko/QRgenerator" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
